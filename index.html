@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://image.tmdb.org https://archive.org https://*.archive.org; media-src blob: https://archive.org https://*.archive.org; connect-src https://api.themoviedb.org https://archive.org https://*.archive.org; frame-src https://www.youtube-nocookie.com">
+  <title>Кинополка</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Кинополка</h1>
+    <button id="openSettings" type="button">Настройки</button>
+    <form id="searchForm" role="search">
+      <input id="search" type="search" placeholder="Фильм или сериал" aria-label="Поиск">
+      <button type="submit">Найти</button>
+    </form>
+    <nav id="tabs">
+      <button type="button" data-view="trending">Новинки</button>
+      <button type="button" data-view="movies">В кино</button>
+      <button type="button" data-view="series">Сериалы</button>
+      <button type="button" data-view="free">Свободное кино</button>
+      <button type="button" data-view="files">Мои файлы</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="player" hidden>
+      <video id="video" controls playsinline preload="metadata"></video>
+      <h2 id="playerTitle"></h2>
+      <p id="playerError" class="status" hidden></p>
+      <div class="controls">
+        <label id="qualityLabel" hidden>Файл <select id="quality"></select></label>
+        <label>Скорость
+          <select id="speed">
+            <option value="0.75">0.75×</option>
+            <option value="1" selected>1×</option>
+            <option value="1.25">1.25×</option>
+            <option value="1.5">1.5×</option>
+            <option value="2">2×</option>
+          </select>
+        </label>
+        <label class="file">Субтитры<input id="subs" type="file" accept=".srt,.vtt"></label>
+        <button id="closePlayer" type="button">Закрыть</button>
+      </div>
+    </section>
+
+    <section id="filesPanel" hidden>
+      <p>Выберите видео или аудио на устройстве. Файлы никуда не загружаются.</p>
+      <label class="file primary">Открыть файлы<input id="files" type="file" accept="video/*,audio/*" multiple></label>
+      <ul id="playlist"></ul>
+    </section>
+
+    <p id="status" class="status" hidden></p>
+    <div id="grid" class="grid"></div>
+    <button id="more" type="button" hidden>Показать ещё</button>
+  </main>
+
+  <footer>
+    <p>Описания, рейтинги и постеры: TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+    <p>Сведения о том, где посмотреть: JustWatch. Свободное кино: Internet Archive.</p>
+  </footer>
+
+  <dialog id="details">
+    <button class="close" type="button" aria-label="Закрыть">✕</button>
+    <div id="detailsBody"></div>
+  </dialog>
+
+  <dialog id="settings">
+    <form method="dialog">
+      <h2>Настройки</h2>
+      <label>Ключ TMDB API
+        <input id="apiKey" type="password" autocomplete="off" spellcheck="false">
+      </label>
+      <p><a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener">Получить бесплатный ключ</a>. Он хранится только в этом браузере.</p>
+      <label>Регион
+        <select id="region">
+          <option value="RU">Россия</option>
+          <option value="KZ">Казахстан</option>
+          <option value="TR">Турция</option>
+          <option value="DE">Германия</option>
+          <option value="PL">Польша</option>
+          <option value="ES">Испания</option>
+          <option value="GB">Великобритания</option>
+          <option value="US">США</option>
+        </select>
+      </label>
+      <div class="controls">
+        <button value="save" class="primary">Сохранить</button>
+        <button value="cancel">Отмена</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
